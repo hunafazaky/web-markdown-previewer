@@ -3,13 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
+    <title>Markdown Previewer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
     <main>
-      <textarea name="editor" id="editor">
-# Welcome to my React Markdown Previewer!
+      <h1 id="main-title">Markdown Previewer</h1>
+
+      <div class="panes">
+        <section class="pane">
+          <span class="pane-label">Editor</span>
+          <textarea id="editor" spellcheck="false"># Welcome to my Markdown Previewer!
 
 ## This is a sub-heading...
 ### And here's some other cool stuff:
@@ -52,11 +66,17 @@ And here. | Okay. | I think we get it.
 1. And last but not least, let's not forget embedded images:
 
 ![freeCodeCamp Logo](https://cdn.freecodecamp.org/testable-projects-fcc/images/fcc_secondary.svg)
-  </textarea
-      >
-      <article id="preview"></article>
-      <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
-      <script src="script.js"></script>
+</textarea>
+        </section>
+
+        <section class="pane">
+          <span class="pane-label">Preview</span>
+          <article id="preview"></article>
+        </section>
+      </div>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script type="module" src="./scripts/main.js"></script>
   </body>
 </html>
